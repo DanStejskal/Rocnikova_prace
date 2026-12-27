@@ -1,0 +1,68 @@
+.game { width: min(94%, 1080px); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; padding: 2em 0; align-self: start; overflow-wrap: anywhere }
+.game h1 { font-size: clamp(1.8em, 4vw, 3em); margin: .2em 0 .65em; line-height: 1.1 }
+.game h2, .game h3 { margin: 0 }
+.game p { font-size: 1em; margin: .5em 0 1.3em }
+.game small { color: #b31628; font-weight: 800; text-transform: uppercase; letter-spacing: .1em }
+.bar, .actions, .game button, .portal h3, .address, .level b { display: flex; align-items: center; gap: .6em }
+.bar { justify-content: space-between; margin-bottom: 1.8em }
+.actions { flex-wrap: wrap; margin-top: 1em }
+.game button { background: white; border-radius: .8em; padding: .65em 1em; font-weight: 650; box-shadow: 0 3px 12px #17213910 }
+.game button:hover:enabled { color: #b31628; outline: 2px solid #d62e40 }
+.game button:disabled { opacity: .5; cursor: default }
+.game .primary, .game .primary:hover { color: white; background: linear-gradient(150deg,#da3340,#ac1525) }
+.game article, .game .level, .portal, .game aside { padding: clamp(1em,3vw,2em); background: #ffffffeb; box-shadow: 0 15px 40px #17213915; border-radius: 1.4em; text-align: left }
+.game article, .game .level { max-width: 700px; margin: 2em auto; font-weight: 400 }
+.game img { width: 40%; height: auto; margin: auto; display: block }
+.level h2 { font-size: 2em }
+.level b { color: #bb1427; margin-top: 1em }
+.symbol { width: 2em; height: 2em; color: #c41627; background: #ffecef; padding: .8em; border-radius: 1.2em }
+.desk { display: grid; grid-template-columns: 5fr 6fr; align-items: start; gap: 1.2em; text-align: left }
+.portal { padding: 0 1.2em 1.2em; overflow: hidden; color: #203657 }
+.game .pass { margin: 1em 0; border-radius: .8em; background: #dcf6ec; color: #105941; padding: 1em }
+@media (max-width: 760px) {
+  .desk { grid-template-columns: minmax(0, 1fr) }
+  .game .level { flex-direction: column; max-width: 380px }
+  .game img { width: 70% }
+  .bar { margin-bottom: 2em; font-size: .9em }
+  .game button { padding: .7em }
+}
+.game code { display: block; white-space: pre-wrap; background: #eaf2fe; padding: 1em; margin: .8em 0; border-radius: .7em; color: #203657; font-size: .92em }
+.desk > *, .portal, .editor { min-width: 0 }
+.game blockquote, .preview { margin: 1em 0; padding: .8em; background: #edf3fd; border-radius: .7em; color: #203657; border-left: 4px solid #c41627 }
+.game article h1 { font-size: clamp(1.7em, 4vw, 2.4em); margin-top: .4em }
+.game article h2, .game .desk h2 { font-size: 1.3em; margin-top: .6em }
+.portal .actions { margin: 1em 0 }
+.game aside { padding: 1.2em }
+.game aside blockquote { margin: 0 0 1em; background: none; border: 0; padding: 0; font-weight: 650 }
+.game aside .symbol { float: left; margin: 0 1em .5em 0 }
+.game aside h2 { clear: both }
+.wrong, .right { margin-top: .3em; color: #ffbaba }
+.right { color: #94efca }
+.address, .editor { margin: 0 -1.2em; background: #141d30; color: #e4ecff }
+.address { padding: .8em 1.15em; background: #202c43; font-weight: 650; border-bottom: 1px solid #354460 }
+.address b { background: #ffda70; color: #18243a; border-radius: .3em; padding: .18em .3em; font-size: .75em }
+.address small { margin-left: auto; color: #afc5e5; text-transform: none; letter-spacing: 0; font-size: .8em }
+.editor { counter-reset: line; padding: .8em 1em .8em 0; margin-bottom: 1em }
+.editor > * { display: block; position: relative; padding: .25em 0 .25em 3.2em; font: 14px/1.6 Consolas, monospace }
+.editor > *::before { counter-increment: line; content: counter(line); position: absolute; left: 0; width: 2.3em; text-align: center; color: #879ab9; border-right: 1px solid #32405a }
+.editor .choice { font: 500 14px/1.5 'Figtree Variable',sans-serif; margin: .25em 0; padding-left: 4em }
+.editor button { width: 100%; justify-content: space-between; padding: .7em .8em; text-align: left; background: #202f48; border: 1px solid #394f6c; border-radius: .55em; box-shadow: none }
+.editor button:hover:enabled, .editor button:focus-visible, .editor .slot[aria-expanded=true] { outline: none; background: #283e5c; border-color: #83baff; color: white }
+.editor button:disabled { opacity: 1 }
+.editor samp { font: 14px/1.5 Consolas, monospace; min-width: 0 }
+.editor svg { width: 17px; height: 17px; flex: none; color: #a7c7ff }
+.slot[aria-expanded=true] svg { transform: rotate(180deg) }
+.options { background: #0c1527; padding: .45em; border: 1px solid #394f6c; border-radius: .75em; margin-top: .35em }
+.options b { display: block; padding: .3em .65em .5em; color: #a7c7ff }
+.options button { background: transparent; border-color: transparent }
+.options button[aria-pressed=true] { background: #223b59 }
+.editor .keyword { color: #d7adff }
+.editor .call { color: #80d6ff }
+.editor .literal { color: #91e8bd }
+.editor > div:not(:first-child):not(:last-child) { padding-left: 4em }
+.choice:has(.wrong) .slot { border-color: #ff8e90 }
+.choice:has(.right) .slot { border-color: #64d5a5 }
+@media (max-width: 500px) { .address small { font-size: .7em } .editor > div:not(:first-child):not(:last-child), .editor > * { padding-left: 2.7em } }
+.lesson-intro ol { margin: .8em 0 1.5em; padding-left: 1.6em }
+.lesson-intro li { padding-left: .35em; margin-bottom: .65em }
+.lesson-intro li::marker { color: #b31628; font-weight: 750 }
